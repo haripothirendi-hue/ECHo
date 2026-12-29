@@ -1,0 +1,547 @@
+/* SAFETY OFFICER COMMAND DASHBOARD — Dark Charcoal/Navy Command Theme */
+
+.officer-shell {
+  min-height: calc(100vh - 41px);
+  display: grid;
+  grid-template-columns: 248px 1fr;
+  background: var(--slate-100);
+}
+
+/* Left Command Sidebar */
+.officer-sidebar {
+  background: var(--navy-950);
+  color: #cdd8e3;
+  display: flex;
+  flex-direction: column;
+  padding: 20px 16px;
+  border-right: 1px solid #1d2a3a;
+  position: sticky;
+  top: 41px;
+  height: calc(100vh - 41px);
+  overflow-y: auto;
+}
+
+.officer-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 6px 20px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  margin-bottom: 18px;
+}
+
+.officer-brand-title {
+  font-family: var(--font-display);
+  font-size: 1.12rem;
+  font-weight: 700;
+  color: var(--white);
+  letter-spacing: 0.05em;
+  line-height: 1;
+}
+
+.officer-brand-sub {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #7ea8c4;
+  margin-top: 4px;
+}
+
+.officer-nav-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.officer-nav-label {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #6b8096;
+  padding: 10px 10px 4px;
+}
+
+.officer-nav-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #b5c4d3;
+  transition: background-color 140ms var(--ease), color 140ms var(--ease);
+  text-align: left;
+}
+
+.officer-nav-item-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.officer-nav-item:hover {
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--white);
+}
+
+.officer-nav-item.active {
+  background: var(--steel-500);
+  color: var(--white);
+  font-weight: 600;
+}
+
+.officer-nav-count {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 1px 7px;
+  border-radius: var(--radius-full);
+  background: rgba(255, 255, 255, 0.14);
+  color: var(--white);
+}
+
+.officer-nav-count.critical {
+  background: var(--critical-600);
+}
+
+.officer-sidebar-footer {
+  margin-top: auto;
+  padding-top: 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.officer-profile {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 6px;
+}
+
+.officer-avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: var(--radius-sm);
+  background: var(--steel-700);
+  color: var(--white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.officer-profile-name {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--white);
+}
+
+.officer-profile-role {
+  font-size: 0.72rem;
+  color: #8aa0b5;
+}
+
+/* Main Command Area */
+.officer-main {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+.officer-topbar {
+  background: var(--navy-900);
+  color: var(--white);
+  padding: 16px 28px;
+  border-bottom: 1px solid var(--navy-700);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.officer-topbar h1 {
+  color: var(--white);
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+
+.officer-topbar-sub {
+  font-size: 0.8rem;
+  color: #9cb0c4;
+  margin-top: 2px;
+}
+
+.officer-topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.officer-content {
+  padding: 24px 28px 48px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  max-width: 1380px;
+  width: 100%;
+}
+
+/* KPI Strip */
+.officer-kpi-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+.o-kpi {
+  background: var(--white);
+  border: 1px solid var(--slate-200);
+  border-top: 3px solid var(--steel-500);
+  border-radius: var(--radius-md);
+  padding: 18px 20px;
+  box-shadow: var(--shadow-xs);
+}
+
+.o-kpi.critical {
+  border-top-color: var(--critical-600);
+}
+
+.o-kpi.amber {
+  border-top-color: var(--amber-500);
+}
+
+.o-kpi.safe {
+  border-top-color: var(--safe-600);
+}
+
+.o-kpi-label {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--slate-500);
+  margin-bottom: 8px;
+}
+
+.o-kpi-value {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--navy-950);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.o-kpi.critical .o-kpi-value {
+  color: var(--critical-700);
+}
+
+.o-kpi-sub {
+  margin-top: 6px;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+/* Missed Check-In Alert Banner */
+.alert-rail {
+  background: var(--critical-50);
+  border: 1px solid var(--critical-500);
+  border-left: 5px solid var(--critical-600);
+  border-radius: var(--radius-md);
+  padding: 16px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.alert-rail-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.alert-rail-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-display);
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--critical-700);
+}
+
+.alert-rail-item {
+  background: var(--white);
+  border: 1px solid var(--critical-100);
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+/* Officer Panel Card */
+.o-panel {
+  background: var(--white);
+  border: 1px solid var(--slate-200);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-xs);
+  min-width: 0;
+  max-width: 100%;
+}
+
+.o-panel-head {
+  padding: 16px 20px;
+  background: var(--slate-50);
+  border-bottom: 1px solid var(--slate-200);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.o-panel-title {
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--navy-950);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.o-panel-sub {
+  font-size: 0.78rem;
+  color: var(--slate-500);
+  margin-top: 2px;
+}
+
+/* Data Table */
+.o-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.o-table th,
+.o-table td {
+  padding: 12px 14px;
+}
+
+.o-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.86rem;
+}
+
+.o-table th {
+  text-align: left;
+  padding: 11px 16px;
+  background: var(--white);
+  border-bottom: 1px solid var(--slate-200);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--slate-500);
+  white-space: nowrap;
+}
+
+.o-table td {
+  padding: 13px 16px;
+  border-bottom: 1px solid var(--slate-100);
+  color: var(--navy-900);
+  vertical-align: top;
+}
+
+.o-table td.mono {
+  white-space: nowrap;
+}
+
+.o-table tr:last-child td {
+  border-bottom: none;
+}
+
+.o-table tr.row-critical td {
+  background: var(--critical-50);
+}
+
+.o-table tr:hover td {
+  background: var(--slate-50);
+}
+
+.o-table tr.row-critical:hover td {
+  background: var(--critical-100);
+}
+
+/* Two-column dashboard grid */
+.officer-grid-2 {
+  display: grid;
+  grid-template-columns: 1.35fr 0.95fr;
+  gap: 20px;
+  align-items: start;
+}
+
+/* Incident Detail Cards */
+.incident-card-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.incident-row-card {
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--slate-100);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.incident-row-card:last-child {
+  border-bottom: none;
+}
+
+.incident-row-card.is-critical {
+  background: var(--critical-50);
+  border-left: 4px solid var(--critical-600);
+}
+
+.incident-row-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.incident-row-title {
+  font-weight: 700;
+  color: var(--navy-950);
+  font-size: 0.95rem;
+}
+
+.incident-row-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-size: 0.78rem;
+  color: var(--slate-500);
+}
+
+.incident-row-desc {
+  font-size: 0.87rem;
+  color: var(--text-secondary);
+  line-height: 1.48;
+}
+
+.incident-actions-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding-top: 6px;
+}
+
+.incident-note-box {
+  padding: 8px 12px;
+  border-radius: var(--radius-xs);
+  background: var(--slate-50);
+  border: 1px solid var(--slate-200);
+  font-size: 0.8rem;
+  color: var(--navy-800);
+}
+
+/* Filter Tabs */
+.o-filter-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.o-filter-btn {
+  padding: 5px 11px;
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--slate-200);
+  background: var(--white);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--slate-700);
+}
+
+.o-filter-btn:hover {
+  border-color: var(--steel-500);
+}
+
+.o-filter-btn.active {
+  background: var(--navy-900);
+  border-color: var(--navy-900);
+  color: var(--white);
+}
+
+.o-empty {
+  padding: 36px 20px;
+  text-align: center;
+  color: var(--slate-500);
+  font-size: 0.9rem;
+}
+
+/* Mobile Officer Nav */
+.officer-mobile-nav {
+  display: none;
+  gap: 6px;
+  overflow-x: auto;
+  padding: 10px 16px;
+  background: var(--navy-950);
+  border-bottom: 1px solid var(--navy-700);
+}
+
+@media (max-width: 1080px) {
+  .officer-kpi-row {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .officer-grid-2 {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 860px) {
+  .officer-shell {
+    grid-template-columns: 1fr;
+  }
+  .officer-sidebar {
+    display: none;
+  }
+  .officer-mobile-nav {
+    display: flex;
+  }
+  .officer-topbar,
+  .officer-content {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+}
+
+@media (max-width: 520px) {
+  .officer-kpi-row {
+    grid-template-columns: 1fr;
+  }
+}
